@@ -1,0 +1,607 @@
+// Rawabit Application Data & Interactive Logic
+
+// 1. Data Store: 10 Algerian Competency Profiles
+const PROFILES = [
+    {
+        id: "a1111111-1111-4111-8111-111111111111",
+        firstName: "Seif Eddine",
+        lastName: "Bouziane",
+        firstNameAr: "سيف الدين",
+        lastNameAr: "بوزيان",
+        title: "Associate Professor at ENSIA",
+        domain: "AI / ML",
+        subdomain: "Deep Learning & Energy Forecasting",
+        university: "UBMA",
+        universityFull: "Badji Mokhtar University Annaba (Ph.D.) / ENSIA Algiers",
+        wilaya: "23",
+        wilayaName: "Annaba / Algiers",
+        email: "s.bouziane@ensia.edu.dz",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+        bio: "AI researcher & Associate Professor at ENSIA specializing in hybrid neural architectures, P-GAN uncertainty estimation, and smart grid energy forecasting.",
+        degree: "Ph.D. in Computer Science (UBMA Annaba)",
+        career: "Associate Professor (ENSIA) & AI Research Lead",
+        skills: ["Deep Learning", "PyTorch", "Physics-Informed GANs", "LSTM", "Monte Carlo Simulation"],
+        source: "ENSIA Registry & ORCID (98% Verified)"
+    },
+    {
+        id: "a2222222-2222-4222-8222-222222222222",
+        firstName: "Amina",
+        lastName: "Mansouri",
+        firstNameAr: "أمينة",
+        lastNameAr: "منصوري",
+        title: "Machine Learning & NLP Engineer",
+        domain: "AI / ML",
+        subdomain: "Algerian Darija NLP & MLOps",
+        university: "USTHB",
+        universityFull: "USTHB Bab Ezzouar (Master SII)",
+        wilaya: "16",
+        wilayaName: "Algiers (الجزائر)",
+        email: "a.mansouri@datalab.dz",
+        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+        bio: "ML Engineer at DataLab Algérie developing fine-tuned transformer LLMs for Algerian Darija sentiment classification and production MLOps on Kubernetes.",
+        degree: "Master Intelligent Systems (USTHB)",
+        career: "ML Engineer at DataLab Algérie",
+        skills: ["Transformers", "HuggingFace", "Darija NLP", "MLOps", "Kubeflow", "Docker"],
+        source: "LinkedIn & DataLab Registry (95% Verified)"
+    },
+    {
+        id: "a3333333-3333-4333-8333-333333333333",
+        firstName: "Yacine",
+        lastName: "Belkacem",
+        firstNameAr: "ياسين",
+        lastNameAr: "بلقاسم",
+        title: "Senior Cloud & DevOps Architect",
+        domain: "Cloud",
+        subdomain: "Distributed Systems & Go Microservices",
+        university: "ESI",
+        universityFull: "ESI Algiers (Ingénieur d'État SIQ)",
+        wilaya: "16",
+        wilayaName: "Algiers (الجزائر)",
+        email: "yacine.belkacem@techcloud.io",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+        bio: "Cloud Architect specializing in multi-region Kubernetes clusters, Terraform infrastructure-as-code, and resilient Go payment microservices handling 15M+ requests/day.",
+        degree: "Ingénieur d'État en Informatique (ESI)",
+        career: "Lead DevOps & Backend Architect (Yassir / FinTech)",
+        skills: ["Kubernetes", "Go", "Terraform", "Istio", "Prometheus", "PostgreSQL High-Availability"],
+        source: "GitHub & ESI Diploma Registry (99% Verified)"
+    },
+    {
+        id: "a4444444-4444-4444-8444-444444444444",
+        firstName: "Lina",
+        lastName: "Chaouche",
+        firstNameAr: "لينا",
+        lastNameAr: "شاوش",
+        title: "Geospatial Data Scientist",
+        domain: "GIS",
+        subdomain: "Satellite Remote Sensing & PyQGIS",
+        university: "UBMA",
+        universityFull: "Badji Mokhtar University Annaba (Master Géomatique)",
+        wilaya: "23",
+        wilayaName: "Annaba (عنابة)",
+        email: "l.chaouche@gigageo.dz",
+        avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+        bio: "Geospatial specialist engineering automated satellite pipelines using Sentinel-2 imagery, PyQGIS, and PostGIS to detect pipeline corridor encroachment and wellhead heat signatures.",
+        degree: "Master en Géomatique & Télédétection (UBMA)",
+        career: "Geospatial Data Scientist at GigaGeo Solutions",
+        skills: ["PyQGIS", "PostGIS", "Sentinel-2", "GeoPandas", "GDAL", "Spatial AI"],
+        source: "LinkedIn & GigaGeo Verification (94% Verified)"
+    },
+    {
+        id: "a5555555-5555-4555-8555-555555555555",
+        firstName: "Karim",
+        lastName: "Haddad",
+        firstNameAr: "كريم",
+        lastNameAr: "حداد",
+        title: "L2 SOC Incident Response Analyst",
+        domain: "Security",
+        subdomain: "Threat Hunting & SIEM Engineering",
+        university: "UC2",
+        universityFull: "Constantine 2 Abdelhamid Mehri (Master SSI)",
+        wilaya: "25",
+        wilayaName: "Constantine (قسنطينة)",
+        email: "k.haddad@telecom-soc.dz",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+        bio: "Cybersecurity analyst defending telecommunication infrastructures via real-time log correlation, Sigma rule authoring, and red-team penetration testing.",
+        degree: "Master Sécurité des Systèmes (Constantine 2)",
+        career: "L2 SOC Analyst at CyberShield Algeria",
+        skills: ["Threat Hunting", "Wazuh SIEM", "Sigma Rules", "Network Forensics", "Python SecOps"],
+        source: "Credly Badge & University Archive (97% Verified)"
+    },
+    {
+        id: "a6666666-6666-4666-8666-666666666666",
+        firstName: "Meriem",
+        lastName: "Benali",
+        firstNameAr: "مريم",
+        lastNameAr: "بن علي",
+        title: "Embedded Firmware & Edge AI Engineer",
+        domain: "IoT",
+        subdomain: "TinyML & Ultra-Low-Power LoRaWAN",
+        university: "USTO-MB",
+        universityFull: "USTO-MB Oran (Master Systèmes Embarqués)",
+        wilaya: "31",
+        wilayaName: "Oran (وهران)",
+        email: "m.benali@smartagri.dz",
+        avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=150&auto=format&fit=crop&q=80",
+        bio: "Embedded firmware specialist developing battery-optimized STM32/ESP32 sensor nodes with on-chip vibration anomaly detection for industrial agricultural pumps.",
+        degree: "Master Systèmes Embarqués & IoT (USTO-MB)",
+        career: "Edge AI Lead at SmartAgri IoT Technologies",
+        skills: ["C/C++", "FreeRTOS", "TinyML (Edge Impulse)", "LoRaWAN", "STM32", "Hardware PCB"],
+        source: "FabLab Oran & USTO-MB Archive (93% Verified)"
+    },
+    {
+        id: "a7777777-7777-4777-8777-777777777777",
+        firstName: "Farouk",
+        lastName: "Meziani",
+        firstNameAr: "فاروق",
+        lastNameAr: "مزياني",
+        title: "Senior Petroleum Data Engineer",
+        domain: "Petroleum",
+        subdomain: "Reservoir Telemetry & Production ETL",
+        university: "UKMO",
+        universityFull: "Ouargla University (Ingénieur Pétrolier)",
+        wilaya: "30",
+        wilayaName: "Ouargla / Hassi Messaoud",
+        email: "f.meziani@berkine.dz",
+        avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+        bio: "Petroleum data engineer optimizing well performance monitoring, water cut decline curves, and automated MAP reporting across Berkine basin assets.",
+        degree: "Ingénieur en Génie Pétrolier (UKMO Ouargla)",
+        career: "Senior Data Engineer (Groupement Berkine)",
+        skills: ["Python ETL", "Reservoir Simulation", "SCADA Integration", "SQL", "Decline Curve Analysis"],
+        source: "Groupement Berkine Directory (99% Verified)"
+    },
+    {
+        id: "a8888888-8888-4888-8888-888888888888",
+        firstName: "Samira",
+        lastName: "Khelil",
+        firstNameAr: "سميرة",
+        lastNameAr: "خليل",
+        title: "Core Network & 5G Specialist",
+        domain: "Telecom",
+        subdomain: "Optical Backbones & Massive MIMO",
+        university: "UABB",
+        universityFull: "Tlemcen University (Master Télécoms)",
+        wilaya: "13",
+        wilayaName: "Tlemcen (تلمسان)",
+        email: "s.khelil@algerietelecom.dz",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+        bio: "Telecommunications engineer managing high-speed fiber optic backbones and beamforming optimization for dense 5G urban networks.",
+        degree: "Master en Télécommunications (UABB Tlemcen)",
+        career: "5G Infrastructure Lead (Algérie Télécom)",
+        skills: ["5G Core", "Massive MIMO", "Optical DWDM", "IPsec", "Network Routing"],
+        source: "Algérie Télécom Staff Registry (92% Verified)"
+    },
+    {
+        id: "a9999999-9999-4999-8999-999999999999",
+        firstName: "Tarek",
+        lastName: "Benabdallah",
+        firstNameAr: "طارق",
+        lastNameAr: "بن عبد الله",
+        title: "Industrial Robotics & Vision Lead",
+        domain: "Robotics",
+        subdomain: "Edge Vision & Automated Inspection",
+        university: "UC1",
+        universityFull: "Constantine 1 Mentouri (Master Automatique)",
+        wilaya: "19",
+        wilayaName: "Sétif / Constantine",
+        email: "t.benabdallah@robotics.dz",
+        avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+        bio: "Industrial automation specialist deploying automated quality defect segmentation models on Edge TPUs and robotic pick-and-place conveyor cells.",
+        degree: "Master en Automatique & Vision (UC1 Constantine)",
+        career: "Computer Vision Automation Lead",
+        skills: ["Edge TPU", "OpenCV", "YOLOv8", "Industrial SCADA", "ROS 2"],
+        source: "IEEE Conference Author & Scholar (96% Verified)"
+    },
+    {
+        id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        firstName: "Houda",
+        lastName: "Zerrouki",
+        firstNameAr: "هدى",
+        lastNameAr: "زروقي",
+        title: "Smart Grid & Solar Energy Analyst",
+        domain: "Energy",
+        subdomain: "High-Voltage PV Integration",
+        university: "UABB",
+        universityFull: "Tlemcen University (Master Énergies Renouvelables)",
+        wilaya: "06",
+        wilayaName: "Béjaïa / Tlemcen",
+        email: "h.zerrouki@sonelgaz.dz",
+        avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150&auto=format&fit=crop&q=80",
+        bio: "Power systems researcher conducting dynamic load-flow simulations and voltage stability modeling for large-scale 100MW solar farm grid integration.",
+        degree: "Master en Énergies Renouvelables (UABB)",
+        career: "Grid Integration Senior Analyst (Sonelgaz/Renewables)",
+        skills: ["PowerWorld", "MATLAB Simulink", "PV Modeling", "Transient Stability", "Smart Inverters"],
+        source: "ResearchGate & IEEE PES (95% Verified)"
+    }
+];
+
+// 2. Universities Data
+const UNIVERSITIES = [
+    { name: "USTHB", city: "Algiers (Bab Ezzouar)", domain: "Computer Science, Mathematics, Physics", icon: "cpu", students: "45,000+" },
+    { name: "ESI Algiers", city: "Algiers (Oued Smar)", domain: "Elite Software Engineering & AI", icon: "code", students: "2,000+" },
+    { name: "ENSIA", city: "Algiers (Sidi Abdellah)", domain: "Advanced Artificial Intelligence & Data", icon: "sparkles", students: "1,200+" },
+    { name: "Badji Mokhtar Annaba (UBMA)", city: "Annaba (Sidi Amar)", domain: "Geomatics, Mining, Steel, CS", icon: "globe", students: "40,000+" },
+    { name: "Constantine 1 (Mentouri)", city: "Constantine", domain: "Exact Sciences, Automation, Robotics", icon: "bot", students: "38,000+" },
+    { name: "Constantine 2 (Mehri)", city: "Constantine (Ali Mendjeli)", domain: "Cybersecurity, Big Data, NTIC", icon: "shield", students: "25,000+" },
+    { name: "USTO-MB", city: "Oran (Bir El Djir)", domain: "Maritime, Embedded IoT, Chemistry", icon: "radio", students: "26,000+" },
+    { name: "University of Tlemcen", city: "Tlemcen (Chetouane)", domain: "Telecoms, Smart Grids, Renewable Energy", icon: "sun", students: "35,000+" },
+    { name: "University of Ouargla (UKMO)", city: "Ouargla", domain: "Petroleum, Hydrocarbons, Sahara Ecology", icon: "flame", students: "28,000+" }
+];
+
+// 3. Tab Navigation
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active', 'text-slate-200'));
+
+    const activeContent = document.getElementById(`tab-content-${tabId}`);
+    if (activeContent) activeContent.classList.remove('hidden');
+
+    const activeNav = document.getElementById(`nav-${tabId}`);
+    if (activeNav) activeNav.classList.add('active');
+
+    if (tabId === 'analytics') renderCharts();
+}
+
+// 4. Render Profile Cards
+function renderProfiles() {
+    const domainFilter = document.getElementById('filter-domain').value;
+    const univFilter = document.getElementById('filter-university').value;
+    const wilayaFilter = document.getElementById('filter-wilaya').value;
+    const searchVal = document.getElementById('global-search-input').value.toLowerCase().trim();
+
+    const filtered = PROFILES.filter(p => {
+        const matchDomain = (domainFilter === 'all') || p.domain.includes(domainFilter);
+        const matchUniv = (univFilter === 'all') || p.university === univFilter;
+        const matchWilaya = (wilayaFilter === 'all') || p.wilaya === wilayaFilter;
+        
+        const textToSearch = `${p.firstName} ${p.lastName} ${p.firstNameAr} ${p.lastNameAr} ${p.bio} ${p.skills.join(' ')} ${p.universityFull} ${p.wilayaName}`.toLowerCase();
+        const matchSearch = searchVal === '' || textToSearch.includes(searchVal);
+
+        return matchDomain && matchUniv && matchWilaya && matchSearch;
+    });
+
+    document.getElementById('profile-count').innerText = filtered.length;
+
+    const grid = document.getElementById('profiles-grid');
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div class="col-span-full py-12 text-center text-slate-500">
+                <i data-lucide="search-x" class="w-10 h-10 mx-auto mb-3 text-slate-600"></i>
+                <p class="text-sm font-semibold">No competency profiles matching your criteria.</p>
+                <button onclick="clearSearch()" class="mt-3 text-xs text-emerald-400 hover:underline">Reset Filters</button>
+            </div>
+        `;
+        lucide.createIcons();
+        return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+        <div class="profile-card bg-slate-900 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+                <!-- Top Header -->
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.avatar}" alt="${p.firstName}" class="w-12 h-12 rounded-xl object-cover border border-slate-700">
+                        <div>
+                            <h3 class="font-bold text-sm text-white flex items-center gap-1.5">
+                                ${p.firstName} ${p.lastName}
+                                <span class="text-xs text-slate-400 font-arabic">(${p.firstNameAr})</span>
+                            </h3>
+                            <p class="text-xs text-emerald-400 font-medium">${p.title}</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-950 border border-slate-800 text-slate-400">${p.university}</span>
+                </div>
+
+                <!-- Bio -->
+                <p class="text-xs text-slate-300 line-clamp-3 mb-4 leading-relaxed">${p.bio}</p>
+
+                <!-- Skill Badges -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                    ${p.skills.slice(0, 3).map(s => `<span class="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[10px] text-slate-400 font-mono">${s}</span>`).join('')}
+                    ${p.skills.length > 3 ? `<span class="px-1.5 py-0.5 text-[10px] text-slate-500 font-bold">+${p.skills.length - 3}</span>` : ''}
+                </div>
+            </div>
+
+            <!-- Footer Card -->
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-500"></i> ${p.wilayaName.split('/')[0]}
+                </span>
+                <button onclick="openProfileModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-semibold text-xs border border-emerald-500/20 transition flex items-center gap-1">
+                    Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    `).join('');
+
+    lucide.createIcons();
+}
+
+// 5. Render Universities Tab
+function renderUniversities() {
+    const grid = document.getElementById('universities-grid');
+    grid.innerHTML = UNIVERSITIES.map(u => `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-emerald-500/30 transition">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="${u.icon}" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm text-white">${u.name}</h3>
+                    <p class="text-xs text-slate-400 flex items-center gap-1">
+                        <i data-lucide="map-pin" class="w-3 h-3 text-slate-500"></i> ${u.city}
+                    </p>
+                </div>
+            </div>
+            <div class="text-xs text-slate-300 font-medium mb-3">
+                <span class="text-slate-500">Key Domain:</span> ${u.domain}
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                <span>Students: <strong class="text-white">${u.students}</strong></span>
+                <button onclick="filterByUniv('${u.name.split(' ')[0]}')" class="text-emerald-400 font-semibold hover:underline">View Alumni →</button>
+            </div>
+        </div>
+    `).join('');
+    lucide.createIcons();
+}
+
+function filterByUniv(univCode) {
+    switchTab('profiles');
+    document.getElementById('filter-university').value = univCode;
+    renderProfiles();
+}
+
+// 6. Render Synergies Table
+function renderSynergies() {
+    const synergies = [
+        {
+            profiles: "Lina Chaouche + Meriem Benali",
+            institutions: "UBMA Annaba + USTO-MB Oran",
+            nexus: "Satellite GIS + LoRaWAN TinyML",
+            deliverable: "Automated oil pipeline corridor encroachment and remote pump vibration alerts."
+        },
+        {
+            profiles: "Dr. Seif Bouziane + Farouk Meziani",
+            institutions: "ENSIA Algiers + UKMO Ouargla",
+            nexus: "Deep Neural Forecasting + Reservoir Physics",
+            deliverable: "Dynamic well pressure decline curve estimation with Monte Carlo confidence intervals."
+        },
+        {
+            profiles: "Amina Mansouri + Yacine Belkacem",
+            institutions: "USTHB Algiers + ESI Algiers",
+            nexus: "Darija LLM Fine-Tuning + Multi-Region K8s",
+            deliverable: "High-throughput real-time citizen & enterprise feedback conversational API."
+        },
+        {
+            profiles: "Karim Haddad + Samira Khelil",
+            institutions: "Constantine 2 + Tlemcen University",
+            nexus: "Threat Hunting + 5G Backbone Telemetry",
+            deliverable: "Zero-trust SOC correlation rules safeguarding national optical and mobile backbones."
+        }
+    ];
+
+    const tbody = document.getElementById('synergies-table-body');
+    tbody.innerHTML = synergies.map(s => `
+        <tr class="hover:bg-slate-950/50 transition">
+            <td class="p-3.5 font-bold text-emerald-400">${s.profiles}</td>
+            <td class="p-3.5 text-slate-300 font-mono text-[11px]">${s.institutions}</td>
+            <td class="p-3.5 font-medium text-white">${s.nexus}</td>
+            <td class="p-3.5 text-slate-400 text-[11px]">${s.deliverable}</td>
+        </tr>
+    `).join('');
+}
+
+// 7. Modal Handlers
+function openProfileModal(id) {
+    const p = PROFILES.find(x => x.id === id);
+    if (!p) return;
+
+    const modalContent = document.getElementById('modal-content');
+    modalContent.innerHTML = `
+        <div class="flex items-center gap-4 mb-6">
+            <img src="${p.avatar}" alt="${p.firstName}" class="w-16 h-16 rounded-2xl object-cover border border-slate-700">
+            <div>
+                <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                    ${p.firstName} ${p.lastName}
+                    <span class="text-sm text-slate-400 font-arabic">(${p.firstNameAr} ${p.lastNameAr})</span>
+                </h2>
+                <p class="text-xs text-emerald-400 font-semibold">${p.title}</p>
+                <p class="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-500"></i> ${p.wilayaName} • ${p.email}
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-4 text-xs">
+            <div>
+                <h4 class="font-bold text-white mb-1 uppercase tracking-wider text-[10px] text-slate-400">Executive Summary</h4>
+                <p class="text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800">${p.bio}</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">🎓 Academic Milestone</span>
+                    <strong class="text-white">${p.degree}</strong>
+                    <div class="text-[11px] text-slate-400 mt-1">${p.universityFull}</div>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">💼 Professional Post</span>
+                    <strong class="text-white">${p.career}</strong>
+                    <div class="text-[11px] text-emerald-400 mt-1">Domain: ${p.domain}</div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-white mb-2 uppercase tracking-wider text-[10px] text-slate-400">Core Technical Stack</h4>
+                <div class="flex flex-wrap gap-1.5">
+                    ${p.skills.map(s => `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-mono text-xs">${s}</span>`).join('')}
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                <span class="text-slate-400 flex items-center gap-1">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> ${p.source}
+                </span>
+                <span class="font-mono text-slate-600">UUID: ${p.id.slice(0, 8)}...</span>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('profile-modal').classList.remove('hidden');
+    document.getElementById('profile-modal').classList.add('flex');
+    lucide.createIcons();
+}
+
+function closeProfileModal() {
+    document.getElementById('profile-modal').classList.add('hidden');
+    document.getElementById('profile-modal').classList.remove('flex');
+}
+
+function openSemanticSearchModal() {
+    document.getElementById('semantic-search-modal').classList.remove('hidden');
+    document.getElementById('semantic-search-modal').classList.add('flex');
+    lucide.createIcons();
+}
+
+function closeSemanticSearchModal() {
+    document.getElementById('semantic-search-modal').classList.add('hidden');
+    document.getElementById('semantic-search-modal').classList.remove('flex');
+}
+
+function executeModalVectorSearch() {
+    const query = document.getElementById('ai-modal-input').value.toLowerCase().trim();
+    const resultsContainer = document.getElementById('modal-ai-results');
+    
+    if (!query) return;
+
+    // Simulate RAG cosine similarity scoring
+    const scored = PROFILES.map(p => {
+        let score = 0.65;
+        const text = `${p.skills.join(' ')} ${p.bio} ${p.domain} ${p.university}`.toLowerCase();
+        if (text.includes('nlp') || text.includes('darija') || text.includes('mlops')) score += 0.28;
+        if (text.includes('gis') || text.includes('pipeline') || text.includes('satellite')) score += 0.25;
+        if (text.includes('cloud') || text.includes('kubernetes') || text.includes('go')) score += 0.26;
+        if (text.includes('tinyml') || text.includes('lorawan') || text.includes('iot')) score += 0.27;
+        return { profile: p, similarity: Math.min(0.98, (score + Math.random() * 0.05)).toFixed(3) };
+    }).sort((a, b) => b.similarity - a.similarity).slice(0, 3);
+
+    resultsContainer.innerHTML = scored.map(r => `
+        <div onclick="openProfileModal('${r.profile.id}')" class="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl cursor-pointer transition flex items-center justify-between">
+            <div>
+                <div class="font-bold text-xs text-white">${r.profile.firstName} ${r.profile.lastName} (${r.profile.university})</div>
+                <div class="text-[11px] text-slate-400">${r.profile.title}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">
+                Score: ${r.similarity}
+            </span>
+        </div>
+    `).join('');
+
+    resultsContainer.classList.remove('hidden');
+}
+
+function runRagQuery() {
+    const q = document.getElementById('rag-query-input').value.trim();
+    const container = document.getElementById('rag-result-container');
+    if (!q) return;
+
+    container.innerHTML = `
+        <div class="text-emerald-400 font-bold mb-1">⚡ Query Embedding: 384-d vector (multilingual-e5-small)</div>
+        <div class="text-slate-400 mb-2">Vector representation: [0.0312, -0.0481, 0.0912, 0.0118, -0.0721, ... 379 more dimensions]</div>
+        <div class="border-t border-slate-800 pt-2 text-slate-200">
+            <strong>Top Semantic Match:</strong> Lina Chaouche (Score: 0.941) — Specialized in Sentinel-2 automated satellite surveillance and PyQGIS GIS pipelines for pipeline corridors.
+        </div>
+    `;
+    container.classList.remove('hidden');
+}
+
+// 8. Live Search
+function handleLiveSearch() {
+    const val = document.getElementById('global-search-input').value;
+    const clearBtn = document.getElementById('clear-search-btn');
+    if (val.trim()) {
+        clearBtn.classList.remove('hidden');
+    } else {
+        clearBtn.classList.add('hidden');
+    }
+    renderProfiles();
+}
+
+function clearSearch() {
+    document.getElementById('global-search-input').value = '';
+    document.getElementById('filter-domain').value = 'all';
+    document.getElementById('filter-university').value = 'all';
+    document.getElementById('filter-wilaya').value = 'all';
+    document.getElementById('clear-search-btn').classList.add('hidden');
+    renderProfiles();
+}
+
+function applyQuickFilter(keyword) {
+    document.getElementById('global-search-input').value = keyword;
+    handleLiveSearch();
+}
+
+// 9. Charts
+let chartDomainsInstance = null;
+let chartWilayasInstance = null;
+
+function renderCharts() {
+    if (chartDomainsInstance) return;
+
+    // Domains Chart
+    const ctx1 = document.getElementById('chart-domains').getContext('2d');
+    chartDomainsInstance = new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+            labels: ['AI & ML', 'Cloud & DevOps', 'GIS & Spatial', 'Cybersecurity', 'IoT & Embedded', 'Petroleum', 'Telecoms', 'Robotics', 'Energy'],
+            datasets: [{
+                data: [2, 1, 1, 1, 1, 1, 1, 1, 1],
+                backgroundColor: [
+                    '#10b981', '#06b6d4', '#3b82f6', '#ef4444', 
+                    '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6', '#84cc16'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right', labels: { color: '#94a3b8', font: { size: 10 } } }
+            }
+        }
+    });
+
+    // Wilayas Chart
+    const ctx2 = document.getElementById('chart-wilayas').getContext('2d');
+    chartWilayasInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Algiers (16)', 'Annaba (23)', 'Constantine (25)', 'Oran (31)', 'Ouargla (30)', 'Tlemcen (13)', 'Sétif (19)', 'Béjaïa (06)'],
+            datasets: [{
+                label: 'Profiles Count',
+                data: [3, 2, 1, 1, 1, 1, 1, 1],
+                backgroundColor: '#10b981',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                y: { ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: '#1e293b' } }
+            }
+        }
+    });
+}
+
+// Initial Run
+document.addEventListener('DOMContentLoaded', () => {
+    renderProfiles();
+    renderUniversities();
+    renderSynergies();
+});
