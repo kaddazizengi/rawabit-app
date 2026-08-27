@@ -4,6 +4,12 @@
 
 ---
 
+## 📸 Interface Preview
+
+![Rawabit Dashboard UI](assets/rawabit-ui-preview.jpg)
+
+---
+
 ## 🌟 Key Highlights
 
 - 👥 **Competency Directory:** 10 detailed Algerian profiles (Dr. Seif Eddine Bouziane, Amina Mansouri, Yacine Belkacem, Lina Chaouche, Karim Haddad, Meriem Benali, and more).
@@ -11,12 +17,13 @@
 - ⚡ **Tailwind CSS + Pure JS:** Ultra-fast, zero-build dependency single-page application with responsive dark aesthetic.
 - 🧠 **Vector RAG Simulator:** Semantic discovery model simulating 384-dimensional embeddings generated from `multilingual-e5-small`.
 - 📊 **Analytics Dashboard:** Chart.js integration for real-time skills distribution and geographic wilaya density.
+- 🗺️ **Algeria Map & Wilaya Filtering:** Instant geocoded filtering across Algeria's 58 Wilayas.
 
 ---
 
 ## 🏗️ Architecture & Database Mapping
 
-Rawabit corresponds to the 9-table relational database schema:
+Rawabit directly corresponds to the 9-table relational database schema:
 1. `wilaya` (Algeria 58 wilayas with PostGIS geometries)
 2. `specialty` (Academic and STEM specializations)
 3. `university` (Institutions with geo coordinates)
@@ -31,14 +38,14 @@ Rawabit corresponds to the 9-table relational database schema:
 
 ## 🚀 Quickstart
 
-Open `index.html` in any modern web browser, or serve it using Python:
+Open `index.html` in any modern web browser, or serve it locally:
 
 ```bash
 # Start a local static server
 python -m http.server 8080
 ```
 
-Then visit: `http://localhost:8080`
+Then navigate to: **`http://localhost:8080`**
 
 ---
 
