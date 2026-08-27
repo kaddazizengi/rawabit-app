@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rawabit — روابط | Algerian Academic & Competency Network</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        dzred: '#D52B1E',
+                        dzgreen: '#006633'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        arabic: ['Cairo', 'Noto Sans Arabic', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 border-b border-emerald-500/20 py-1.5 px-4 text-xs font-medium text-emerald-300 flex items-center justify-between">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">v1.0 Live</span>
+                <span>🇩🇿 Rawabit Platform — Connecting Algerian Higher Education & Enterprise Competencies</span>
+            </div>
+            <div class="hidden md:flex items-center gap-4 text-slate-300 font-arabic text-xs">
+                <span>روابط: شبكة الكفاءات الأكاديمية والمهنية الجزائرية</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="container mx-auto px-4 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i data-lucide="network" class="w-6 h-6 text-slate-950 font-bold"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-emerald-400 bg-clip-text text-transparent">RAWABIT</span>
+                        <span class="text-xs font-bold text-emerald-400 px-1.5 py-0.5 bg-emerald-950 border border-emerald-800 rounded">روابط</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-wide">Algerian Talent & Academic Graph</p>
+                </div>
+            </div>
+
+            <!-- Nav Tabs Desktop -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                <button onclick="switchTab('profiles')" id="nav-profiles" class="nav-tab active px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="users" class="w-4 h-4"></i> Profiles
+                </button>
+                <button onclick="switchTab('universities')" id="nav-universities" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i> Universities
+                </button>
+                <button onclick="switchTab('synergies')" id="nav-synergies" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition">
+                    <i data-lucide="git-merge" class="w-4 h-4"></i> Synergies
+                </button>
+                <button onclick="switchTab('analytics')" id="nav-analytics" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics
+                </button>
+                <button onclick="switchTab('database')" id="nav-database" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition">
+                    <i data-lucide="database" class="w-4 h-4"></i> DB & RAG
+                </button>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-2">
+                <a href="https://github.com/kaddazizengi/rawabit-app" target="_blank" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition" title="GitHub Repo">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+                <button onclick="openSemanticSearchModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs shadow-lg shadow-emerald-600/25 transition">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">AI Query</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="flex-1">
+
+        <!-- Hero Section -->
+        <section class="relative py-12 lg:py-16 overflow-hidden border-b border-slate-900 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950">
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(45%_30%_at_50%_10%,rgba(16,185,129,0.15),transparent)]"></div>
+            
+            <div class="container mx-auto px-4 lg:px-8 text-center max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    National Knowledge & Competency Graph
+                </div>
+                
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4">
+                    Bridge Algerian Academia with <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 bg-clip-text text-transparent">Industry Frontiers</span>
+                </h1>
+                
+                <p class="text-sm md:text-base text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Discover researchers, engineers, and alumni across Algeria’s 58 Wilayas and top institutions. Explore verified career trajectories, collaborative blueprints, and semantic vector graph discovery.
+                </p>
+
+                <!-- Search Bar Container -->
+                <div class="max-w-2xl mx-auto relative mb-6">
+                    <div class="relative flex items-center">
+                        <i data-lucide="search" class="w-5 h-5 absolute left-4 text-slate-400"></i>
+                        <input type="text" id="global-search-input" onkeyup="handleLiveSearch()" placeholder="Search by name, skill (e.g. PyQGIS, Darija NLP, TinyML), university, or wilaya..." 
+                               class="w-full bg-slate-900/90 border border-slate-700/80 rounded-2xl pl-12 pr-28 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent shadow-2xl transition">
+                        <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-4 text-xs font-semibold text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded-md">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Filter Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                    <span class="text-slate-500 font-medium mr-1">Popular:</span>
+                    <button onclick="applyQuickFilter('Machine Learning')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 transition">🤖 Machine Learning</button>
+                    <button onclick="applyQuickFilter('Cloud Architecture')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 transition">☁️ Cloud & Kubernetes</button>
+                    <button onclick="applyQuickFilter('Geomatics')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 transition">🛰️ GIS & PyQGIS</button>
+                    <button onclick="applyQuickFilter('Cybersecurity')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 transition">🛡️ SOC & Threat Hunting</button>
+                    <button onclick="applyQuickFilter('TinyML')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 transition">⚡ TinyML & IoT</button>
+                    <button onclick="applyQuickFilter('Petroleum')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-emerald-500/40 text-slate-300 transition">🛢️ Petroleum & Reservoir</button>
+                </div>
+
+                <!-- Metrics Bar -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 max-w-3xl mx-auto">
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 backdrop-blur">
+                        <div class="text-2xl font-bold text-emerald-400">10</div>
+                        <div class="text-xs text-slate-400 font-medium">Detailed Profiles</div>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 backdrop-blur">
+                        <div class="text-2xl font-bold text-teal-400">10+</div>
+                        <div class="text-xs text-slate-400 font-medium">Universities Tracked</div>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 backdrop-blur">
+                        <div class="text-2xl font-bold text-sky-400">58</div>
+                        <div class="text-xs text-slate-400 font-medium">Wilayas Geocoded</div>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-3.5 backdrop-blur">
+                        <div class="text-2xl font-bold text-amber-400">100%</div>
+                        <div class="text-xs text-slate-400 font-medium">Verified Sources</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: Profiles Directory -->
+        <section id="tab-content-profiles" class="tab-pane py-10">
+            <div class="container mx-auto px-4 lg:px-8">
+                
+                <!-- Filter Controls -->
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-1.5 text-xs text-slate-400 font-semibold">
+                            <i data-lucide="filter" class="w-4 h-4 text-emerald-400"></i> Filters:
+                        </div>
+                        
+                        <!-- Domain Filter -->
+                        <select id="filter-domain" onchange="renderProfiles()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500">
+                            <option value="all">All Domains (الكل)</option>
+                            <option value="AI / ML">Artificial Intelligence & ML</option>
+                            <option value="Cloud">Cloud & Distributed Systems</option>
+                            <option value="GIS">Geomatics & Spatial Sciences</option>
+                            <option value="Security">Cybersecurity & SOC</option>
+                            <option value="IoT">Embedded Systems & IoT</option>
+                            <option value="Petroleum">Petroleum & Reservoir</option>
+                            <option value="Telecom">Telecommunications</option>
+                            <option value="Robotics">Robotics & Vision</option>
+                            <option value="Energy">Renewable Energy</option>
+                        </select>
+
+                        <!-- University Filter -->
+                        <select id="filter-university" onchange="renderProfiles()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500">
+                            <option value="all">All Universities</option>
+                            <option value="USTHB">USTHB (Bab Ezzouar)</option>
+                            <option value="ESI">ESI (Algiers)</option>
+                            <option value="ENSIA">ENSIA (Sidi Abdellah)</option>
+                            <option value="UBMA">Badji Mokhtar Annaba</option>
+                            <option value="UC1">Constantine 1 Mentouri</option>
+                            <option value="UC2">Constantine 2 Mehri</option>
+                            <option value="USTO-MB">USTO-MB (Oran)</option>
+                            <option value="UABB">Tlemcen (Belkaïd)</option>
+                            <option value="UKMO">Ouargla (Kasdi Merbah)</option>
+                        </select>
+
+                        <!-- Wilaya Filter -->
+                        <select id="filter-wilaya" onchange="renderProfiles()" class="bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500">
+                            <option value="all">All Wilayas (58 ولاية)</option>
+                            <option value="16">16 - Alger (الجزائر)</option>
+                            <option value="23">23 - Annaba (عنابة)</option>
+                            <option value="25">25 - Constantine (قسنطينة)</option>
+                            <option value="31">31 - Oran (وهران)</option>
+                            <option value="13">13 - Tlemcen (تلمسان)</option>
+                            <option value="30">30 - Ouargla (ورقلة)</option>
+                            <option value="19">19 - Sétif (سطيف)</option>
+                            <option value="06">06 - Béjaïa (بجاية)</option>
+                        </select>
+                    </div>
+
+                    <div class="text-xs text-slate-400 font-medium">
+                        Showing <span id="profile-count" class="font-bold text-emerald-400">10</span> Competency Profiles
+                    </div>
+                </div>
+
+                <!-- Profile Cards Grid -->
+                <div id="profiles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated dynamically via app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Universities Showcase -->
+        <section id="tab-content-universities" class="tab-pane hidden py-10">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-white mb-2">Algerian Universities & Excellence Poles</h2>
+                    <p class="text-sm text-slate-400">Key higher education institutes driving Algerian AI, Engineering, and Industrial Research.</p>
+                </div>
+                <div id="universities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated dynamically via app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Cross-Disciplinary Synergies -->
+        <section id="tab-content-synergies" class="tab-pane hidden py-10">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-white mb-2">Collaborative Ecosystem & Cross-Domain Synergies</h2>
+                    <p class="text-sm text-slate-400">How Algerian AI, GIS, IoT, Security, and Petroleum specialists connect to solve complex industry challenges.</p>
+                </div>
+
+                <!-- Collaborative Project Blueprint -->
+                <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-slate-800 rounded-2xl p-6 lg:p-8 mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Flagship Integration Blueprint</span>
+                            <h3 class="text-xl font-bold text-white">Autonomous Algerian Energy & Infrastructure Monitoring</h3>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+                        A multi-discipline network connecting satellite imagery, edge IoT vibration sensors, Darija conversational interfaces, and SOC incident defense for critical national assets (Groupement Berkine, Sonatrach CPF, Sonelgaz).
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                            <div class="text-xs font-bold text-emerald-400 mb-1">1. Edge & Remote Sensing</div>
+                            <p class="text-xs text-slate-400 mb-2">Lina Chaouche (PyQGIS) + Meriem Benali (LoRaWAN TinyML)</p>
+                            <div class="text-[11px] text-slate-500">Pipeline corridor encroachment + pump anomaly telemetry.</div>
+                        </div>
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                            <div class="text-xs font-bold text-teal-400 mb-1">2. Core AI & Microservices</div>
+                            <p class="text-xs text-slate-400 mb-2">Dr. Bouziane (Energy AI) + Yacine (Cloud) + Amina (NLP)</p>
+                            <div class="text-[11px] text-slate-500">Predictive neural models + high-availability Go/K8s pipelines.</div>
+                        </div>
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+                            <div class="text-xs font-bold text-rose-400 mb-1">3. Field Ops & Cyber Defense</div>
+                            <p class="text-xs text-slate-400 mb-2">Farouk Meziani (Petroleum) + Karim Haddad (SOC/Sec)</p>
+                            <div class="text-[11px] text-slate-500">Real-time wellhead telemetry ingestion + hardened OT defense.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Matrix Table -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <div class="p-4 border-b border-slate-800">
+                        <h4 class="text-sm font-bold text-white">Cross-Profile Synergy Matrix</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs text-slate-300">
+                            <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3.5">Profiles Involved</th>
+                                    <th class="p-3.5">Institution Synergies</th>
+                                    <th class="p-3.5">Key Technical Nexus</th>
+                                    <th class="p-3.5">Industry Deliverable</th>
+                                </tr>
+                            </thead>
+                            <tbody id="synergies-table-body" class="divide-y divide-slate-800">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Analytics Dashboard -->
+        <section id="tab-content-analytics" class="tab-pane hidden py-10">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-white mb-2">National Talent & Competency Analytics</h2>
+                    <p class="text-sm text-slate-400">Distribution of technical competencies across Algerian regions and institutions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Chart 1: Domain Distribution -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                            <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-400"></i> Competency Domains Breakdown
+                        </h3>
+                        <div class="h-64">
+                            <canvas id="chart-domains"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Regional Talent Density -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-teal-400"></i> Wilaya Regional Concentration
+                        </h3>
+                        <div class="h-64">
+                            <canvas id="chart-wilayas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: Database Explorer & Vector RAG -->
+        <section id="tab-content-database" class="tab-pane hidden py-10">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-white mb-2">Rawabit Database Architecture & Vector RAG Store</h2>
+                    <p class="text-sm text-slate-400">Underlying PostgreSQL & Supabase schema with PostGIS and 384-dimensional multilingual-e5-small embeddings.</p>
+                </div>
+
+                <!-- Vector Semantic RAG Simulator -->
+                <div class="bg-gradient-to-r from-slate-900 to-emerald-950/60 border border-emerald-500/30 rounded-2xl p-6 mb-8">
+                    <div class="flex items-center gap-2 mb-3 text-emerald-400 font-bold text-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Semantic Vector Search Simulator (Multilingual-e5-small 384-d)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <input type="text" id="rag-query-input" placeholder="Ask in Natural Language (e.g. 'Who can build satellite pipeline anomaly detectors in Algeria?')" 
+                               class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="runRagQuery()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/30">
+                            <i data-lucide="search" class="w-3.5 h-3.5"></i> Run Vector Query
+                        </button>
+                    </div>
+                    <div id="rag-result-container" class="hidden bg-slate-950/90 border border-emerald-500/20 rounded-xl p-4 text-xs font-mono text-slate-300">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Database Tables List -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-teal-400"></i> Relational Entities (9 Tables, 10 Records Each)
+                        </h3>
+                        <span class="text-xs text-emerald-400 font-mono">Status: SYNCHRONIZED</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">📍 wilaya</div>
+                            <p class="text-[11px] text-slate-400">58 Algerian administrative divisions with geographic boundaries.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">🎓 specialty</div>
+                            <p class="text-[11px] text-slate-400">Academic and technical specializations across STEM domains.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">🏛️ university</div>
+                            <p class="text-[11px] text-slate-400">Higher education institutions with PostGIS coordinates.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">🏢 company</div>
+                            <p class="text-[11px] text-slate-400">Energy operators, fintech startups, and research consultancies.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">👤 person</div>
+                            <p class="text-[11px] text-slate-400">Core competency profile entity with bilingual name and UUID.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">📜 academic_career</div>
+                            <p class="text-[11px] text-slate-400">Graduation milestones, thesis topics, and academic degrees.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">💼 professional_career</div>
+                            <p class="text-[11px] text-slate-400">Employment history, corporate roles, and industry milestones.</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">🔍 sources</div>
+                            <p class="text-[11px] text-slate-400">LinkedIn, GitHub, ORCID, and Credly validation records (90%+).</p>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                            <div class="font-bold text-xs text-emerald-400 font-mono mb-1">🧠 ai_chunks</div>
+                            <p class="text-[11px] text-slate-400">Semantic vector chunks with 384-d float embeddings for AI queries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Profile Detail Modal -->
+    <div id="profile-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-8 shadow-2xl relative">
+            <button onclick="closeProfileModal()" class="absolute top-6 right-6 p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-content">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Semantic Search Modal -->
+    <div id="semantic-search-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl relative">
+            <button onclick="closeSemanticSearchModal()" class="absolute top-6 right-6 p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Rawabit AI Vector Assistant
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Semantic Competency Search</h3>
+            <p class="text-xs text-slate-400 mb-6">Powered by 384-dimensional vector embeddings across Algerian researcher & engineer profiles.</p>
+
+            <div class="space-y-4">
+                <input type="text" id="ai-modal-input" placeholder="e.g. Find engineers specialized in MLOps and Darija NLP" 
+                       class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                
+                <div class="flex gap-2">
+                    <button onclick="executeModalVectorSearch()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Search Vector Store
+                    </button>
+                </div>
+
+                <div id="modal-ai-results" class="hidden max-h-60 overflow-y-auto space-y-2 pt-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950 py-8 mt-auto">
+        <div class="container mx-auto px-4 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-md bg-emerald-600 flex items-center justify-center text-slate-950 font-bold">
+                    <i data-lucide="network" class="w-3.5 h-3.5"></i>
+                </div>
+                <span>Rawabit (روابط) Platform © 2026 — Algerian Academic & Professional Graph</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/kaddazizengi/rawabit-app" target="_blank" class="hover:text-emerald-400 transition flex items-center gap-1">
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i> Repository
+                </a>
+                <span>•</span>
+                <span>Built for Algerian Talent & Industry Acceleration</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
