@@ -12,12 +12,18 @@
 
 ## 🌟 Key Highlights
 
-- 👥 **Competency Directory:** 10 detailed Algerian profiles (Dr. Seif Eddine Bouziane, Amina Mansouri, Yacine Belkacem, Lina Chaouche, Karim Haddad, Meriem Benali, and more).
+- 🗺️ **Interactive GIS Map:** Real-time spatial topology of Algerian university poles, research labs, and industrial bases (Leaflet.js + CartoDB Dark).
+- 👥 **Competency Directory:** 10 detailed Algerian profiles (Dr. Seif Eddine Bouziane, Amina Mansouri, Yacine Belkacem, Lina Chaouche, Karim Haddad, Meriem Benali, Farouk Meziani, and more).
 - 🏛️ **University Network:** Coverage of USTHB, ESI Algiers, ENSIA, Badji Mokhtar Annaba, Constantine 1 & 2, USTO-MB, Oran 1, Tlemcen, and Ouargla.
 - ⚡ **Tailwind CSS + Pure JS:** Ultra-fast, zero-build dependency single-page application with responsive dark aesthetic.
 - 🧠 **Vector RAG Simulator:** Semantic discovery model simulating 384-dimensional embeddings generated from `multilingual-e5-small`.
 - 📊 **Analytics Dashboard:** Chart.js integration for real-time skills distribution and geographic wilaya density.
-- 🗺️ **Algeria Map & Wilaya Filtering:** Instant geocoded filtering across Algeria's 58 Wilayas.
+
+---
+
+## 🗺️ GeoJSON & Spatial Dataset
+
+Interactive spatial nodes are stored in `data/institutions_geo.json`, containing coordinates, wilaya codes, and research domains matching the `university` and `wilaya` database tables.
 
 ---
 

@@ -214,20 +214,23 @@ const PROFILES = [
     }
 ];
 
-// 2. Universities Data
-const UNIVERSITIES = [
-    { name: "USTHB", city: "Algiers (Bab Ezzouar)", domain: "Computer Science, Mathematics, Physics", icon: "cpu", students: "45,000+" },
-    { name: "ESI Algiers", city: "Algiers (Oued Smar)", domain: "Elite Software Engineering & AI", icon: "code", students: "2,000+" },
-    { name: "ENSIA", city: "Algiers (Sidi Abdellah)", domain: "Advanced Artificial Intelligence & Data", icon: "sparkles", students: "1,200+" },
-    { name: "Badji Mokhtar Annaba (UBMA)", city: "Annaba (Sidi Amar)", domain: "Geomatics, Mining, Steel, CS", icon: "globe", students: "40,000+" },
-    { name: "Constantine 1 (Mentouri)", city: "Constantine", domain: "Exact Sciences, Automation, Robotics", icon: "bot", students: "38,000+" },
-    { name: "Constantine 2 (Mehri)", city: "Constantine (Ali Mendjeli)", domain: "Cybersecurity, Big Data, NTIC", icon: "shield", students: "25,000+" },
-    { name: "USTO-MB", city: "Oran (Bir El Djir)", domain: "Maritime, Embedded IoT, Chemistry", icon: "radio", students: "26,000+" },
-    { name: "University of Tlemcen", city: "Tlemcen (Chetouane)", domain: "Telecoms, Smart Grids, Renewable Energy", icon: "sun", students: "35,000+" },
-    { name: "University of Ouargla (UKMO)", city: "Ouargla", domain: "Petroleum, Hydrocarbons, Sahara Ecology", icon: "flame", students: "28,000+" }
+// 2. Universities & GIS Nodes
+const GIS_NODES = [
+    { id: "1", name: "USTHB Bab Ezzouar", nameAr: "جامعة هواري بومدين", city: "Algiers (16)", coords: [36.7118, 3.1818], type: "univ", domain: "Computer Science, AI, Mathematics", code: "USTHB", alumni: ["Amina Mansouri (DataLab Algérie)"] },
+    { id: "2", name: "ESI Algiers (Oued Smar)", nameAr: "المدرسة الوطنية العليا للإعلام الآلي", city: "Algiers (16)", coords: [36.7050, 3.1558], type: "univ", domain: "Software Engineering & Cloud", code: "ESI", alumni: ["Yacine Belkacem (DevOps Architect)"] },
+    { id: "3", name: "ENSIA (Sidi Abdellah)", nameAr: "المدرسة الوطنية العليا للذكاء الاصطناعي", city: "Algiers (16)", coords: [36.7025, 2.8872], type: "univ", domain: "AI, Deep Learning & Vision", code: "ENSIA", alumni: ["Dr. Seif Eddine Bouziane (ENSIA)"] },
+    { id: "4", name: "Badji Mokhtar Annaba (UBMA)", nameAr: "جامعة باجي مختار - عنابة", city: "Annaba (23)", coords: [36.8986, 7.7472], type: "univ", domain: "Geomatics, Mining, Spatial AI", code: "UBMA", alumni: ["Dr. Seif Bouziane (Ph.D.)", "Lina Chaouche (GigaGeo)"] },
+    { id: "5", name: "Constantine 1 (Mentouri)", nameAr: "جامعة الإخوة منتوري - قسنطينة", city: "Constantine (25)", coords: [36.3533, 6.6219], type: "univ", domain: "Robotics, Automation, Vision", code: "UC1", alumni: ["Tarek Benabdallah (Robotics Lead)"] },
+    { id: "6", name: "Constantine 2 (Mehri)", nameAr: "جامعة عبد الحميد مهري - قسنطينة", city: "Constantine (25)", coords: [36.2417, 6.5817], type: "univ", domain: "Cybersecurity, SOC Defense", code: "UC2", alumni: ["Karim Haddad (SOC Analyst)"] },
+    { id: "7", name: "USTO-MB Oran", nameAr: "جامعة محمد بوضياف - وهران", city: "Oran (31)", coords: [35.6989, -0.5847], type: "univ", domain: "Embedded IoT, TinyML, LoRaWAN", code: "USTO-MB", alumni: ["Meriem Benali (SmartAgri)"] },
+    { id: "8", name: "University of Tlemcen", nameAr: "جامعة أبو بكر بلقايد - تلمسان", city: "Tlemcen (13)", coords: [34.8828, -1.3197], type: "univ", domain: "Telecommunications & Smart Grids", code: "UABB", alumni: ["Samira Khelil (Algérie Télécom)", "Houda Zerrouki (Sonelgaz)"] },
+    { id: "9", name: "University of Ouargla (UKMO)", nameAr: "جامعة قاصدي مرباح - ورقلة", city: "Ouargla (30)", coords: [31.9536, 5.3283], type: "univ", domain: "Petroleum & Reservoir Engineering", code: "UKMO", alumni: ["Farouk Meziani (Berkine)"] },
+    { id: "10", name: "Groupement Berkine Base", nameAr: "مجمع بركين - حاسي مسعود", city: "Hassi Messaoud (30)", coords: [31.6700, 6.0600], type: "energy", domain: "Hydrocarbons Production & Telemetry", code: "BERKINE", alumni: ["Farouk Meziani (Senior Petroleum Data Eng)"] }
 ];
 
 // 3. Tab Navigation
+let mapInstance = null;
+
 function switchTab(tabId) {
     document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
     document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active', 'text-slate-200'));
@@ -239,9 +242,112 @@ function switchTab(tabId) {
     if (activeNav) activeNav.classList.add('active');
 
     if (tabId === 'analytics') renderCharts();
+    if (tabId === 'map') {
+        setTimeout(() => {
+            initMap();
+        }, 100);
+    }
 }
 
-// 4. Render Profile Cards
+// 4. Initialize Leaflet Map
+function initMap() {
+    if (mapInstance) {
+        mapInstance.invalidateSize();
+        return;
+    }
+
+    // Centered on Algeria
+    mapInstance = L.map('algeria-map', {
+        center: [34.5, 3.5],
+        zoom: 6,
+        minZoom: 5,
+        maxZoom: 14
+    });
+
+    // Dark Tile Layer (CartoDB Dark Matter)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CARTO</a> | Rawabit GIS',
+        subdomains: 'abcd',
+        maxZoom: 19
+    }).addTo(mapInstance);
+
+    // Add Markers
+    GIS_NODES.forEach(node => {
+        const isUniv = node.type === 'univ';
+        const customIcon = L.divIcon({
+            className: 'custom-div-icon',
+            html: `<div class="custom-pin ${isUniv ? 'univ' : 'energy'}">
+                     <i class="lucide-${isUniv ? 'graduation-cap' : 'flame'}"></i>
+                   </div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14],
+            popupAnchor: [0, -14]
+        });
+
+        const marker = L.marker(node.coords, { icon: customIcon }).addTo(mapInstance);
+
+        // Marker Popup
+        marker.bindPopup(`
+            <div class="p-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider ${isUniv ? 'text-emerald-400' : 'text-amber-400'}">${isUniv ? '🎓 University Pole' : '🛢️ Industrial Hub'}</div>
+                <h4 class="font-bold text-sm text-white">${node.name}</h4>
+                <div class="text-[11px] text-slate-400 font-arabic mb-2">${node.nameAr}</div>
+                <div class="text-[11px] text-slate-300 mb-2"><strong>Focus:</strong> ${node.domain}</div>
+                <button onclick="selectNodeFromMap('${node.id}')" class="w-full py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[10px] transition">
+                    Inspect Institution Details →
+                </button>
+            </div>
+        `);
+
+        marker.on('click', () => {
+            selectNodeFromMap(node.id);
+        });
+    });
+}
+
+function selectNodeFromMap(id) {
+    const node = GIS_NODES.find(n => n.id === id);
+    if (!node) return;
+
+    document.getElementById('sidebar-node-title').innerText = node.name;
+    document.getElementById('sidebar-node-ar').innerText = node.nameAr;
+    document.getElementById('sidebar-node-city').innerText = node.city;
+    document.getElementById('sidebar-node-domain').innerText = node.domain;
+    document.getElementById('sidebar-node-alumni').innerHTML = node.alumni.map(a => `<div>• ${a}</div>`).join('');
+    
+    const btn = document.getElementById('sidebar-filter-btn');
+    btn.setAttribute('onclick', `filterByUniv('${node.code}')`);
+    btn.innerHTML = `<i data-lucide="users" class="w-4 h-4"></i> View Profiles From ${node.code}`;
+    
+    lucide.createIcons();
+}
+
+function flyToRegion(region) {
+    if (!mapInstance) return;
+    switch (region) {
+        case 'algeria':
+            mapInstance.flyTo([34.5, 3.5], 6);
+            break;
+        case 'algiers':
+            mapInstance.flyTo([36.71, 3.10], 11);
+            selectNodeFromMap('1');
+            break;
+        case 'east':
+            mapInstance.flyTo([36.6, 7.2], 9);
+            selectNodeFromMap('4');
+            break;
+        case 'west':
+            mapInstance.flyTo([35.3, -0.9], 9);
+            selectNodeFromMap('7');
+            break;
+        case 'south':
+            mapInstance.flyTo([31.8, 5.7], 9);
+            selectNodeFromMap('10');
+            break;
+    }
+}
+
+// 5. Render Profile Cards
 function renderProfiles() {
     const domainFilter = document.getElementById('filter-domain').value;
     const univFilter = document.getElementById('filter-university').value;
@@ -317,14 +423,14 @@ function renderProfiles() {
     lucide.createIcons();
 }
 
-// 5. Render Universities Tab
+// 6. Universities Grid
 function renderUniversities() {
     const grid = document.getElementById('universities-grid');
-    grid.innerHTML = UNIVERSITIES.map(u => `
+    grid.innerHTML = GIS_NODES.filter(n => n.type === 'univ').map(u => `
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-emerald-500/30 transition">
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-emerald-400">
-                    <i data-lucide="${u.icon}" class="w-5 h-5"></i>
+                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                 </div>
                 <div>
                     <h3 class="font-bold text-sm text-white">${u.name}</h3>
@@ -334,15 +440,26 @@ function renderUniversities() {
                 </div>
             </div>
             <div class="text-xs text-slate-300 font-medium mb-3">
-                <span class="text-slate-500">Key Domain:</span> ${u.domain}
+                <span class="text-slate-500">Domain:</span> ${u.domain}
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-[11px] text-slate-400">
-                <span>Students: <strong class="text-white">${u.students}</strong></span>
-                <button onclick="filterByUniv('${u.name.split(' ')[0]}')" class="text-emerald-400 font-semibold hover:underline">View Alumni →</button>
+                <button onclick="zoomToPole('${u.id}')" class="text-teal-400 hover:underline flex items-center gap-1">
+                    <i data-lucide="map" class="w-3 h-3"></i> View on GIS Map
+                </button>
+                <button onclick="filterByUniv('${u.code}')" class="text-emerald-400 font-semibold hover:underline">Alumni Profiles →</button>
             </div>
         </div>
     `).join('');
     lucide.createIcons();
+}
+
+function zoomToPole(id) {
+    switchTab('map');
+    const node = GIS_NODES.find(n => n.id === id);
+    if (node && mapInstance) {
+        mapInstance.flyTo(node.coords, 12);
+        selectNodeFromMap(id);
+    }
 }
 
 function filterByUniv(univCode) {
@@ -351,7 +468,7 @@ function filterByUniv(univCode) {
     renderProfiles();
 }
 
-// 6. Render Synergies Table
+// 7. Render Synergies Table
 function renderSynergies() {
     const synergies = [
         {
@@ -391,7 +508,7 @@ function renderSynergies() {
     `).join('');
 }
 
-// 7. Modal Handlers
+// 8. Modal Handlers
 function openProfileModal(id) {
     const p = PROFILES.find(x => x.id === id);
     if (!p) return;
@@ -515,7 +632,7 @@ function runRagQuery() {
     container.classList.remove('hidden');
 }
 
-// 8. Live Search
+// 9. Live Search
 function handleLiveSearch() {
     const val = document.getElementById('global-search-input').value;
     const clearBtn = document.getElementById('clear-search-btn');
@@ -541,7 +658,7 @@ function applyQuickFilter(keyword) {
     handleLiveSearch();
 }
 
-// 9. Charts
+// 10. Charts
 let chartDomainsInstance = null;
 let chartWilayasInstance = null;
 

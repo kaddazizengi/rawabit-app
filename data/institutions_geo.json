@@ -1,0 +1,237 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.1818,
+          36.7118
+        ]
+      },
+      "properties": {
+        "id": "1",
+        "name": "USTHB (Bab Ezzouar)",
+        "name_ar": "جامعة العلوم والتكنولوجيا هواري بومدين",
+        "city": "Algiers",
+        "wilaya_id": "16",
+        "type": "University",
+        "domain": "Computer Science, AI, Mathematics",
+        "alumni_count": 1,
+        "profiles": [
+          "Amina Mansouri (ML Engineer)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.1558,
+          36.705
+        ]
+      },
+      "properties": {
+        "id": "2",
+        "name": "ESI Algiers (Oued Smar)",
+        "name_ar": "المدرسة الوطنية العليا للإعلام الآلي",
+        "city": "Algiers",
+        "wilaya_id": "16",
+        "type": "Grande École",
+        "domain": "Software Engineering, Cloud, Distributed Systems",
+        "alumni_count": 1,
+        "profiles": [
+          "Yacine Belkacem (DevOps Architect)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.8872,
+          36.7025
+        ]
+      },
+      "properties": {
+        "id": "3",
+        "name": "ENSIA (Sidi Abdellah)",
+        "name_ar": "المدرسة الوطنية العليا للذكاء الاصطناعي",
+        "city": "Algiers",
+        "wilaya_id": "16",
+        "type": "Excellence Pole",
+        "domain": "Artificial Intelligence, Deep Learning, Computer Vision",
+        "alumni_count": 1,
+        "profiles": [
+          "Dr. Seif Eddine Bouziane (Assoc. Prof)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.7472,
+          36.8986
+        ]
+      },
+      "properties": {
+        "id": "4",
+        "name": "Badji Mokhtar University (UBMA)",
+        "name_ar": "جامعة باجي مختار - عنابة",
+        "city": "Annaba",
+        "wilaya_id": "23",
+        "type": "University",
+        "domain": "Geomatics, Remote Sensing, Mining, CS",
+        "alumni_count": 2,
+        "profiles": [
+          "Dr. Seif Bouziane (Ph.D.)",
+          "Lina Chaouche (GIS Specialist)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6219,
+          36.3533
+        ]
+      },
+      "properties": {
+        "id": "5",
+        "name": "Constantine 1 (Mentouri)",
+        "name_ar": "جامعة الإخوة منتوري - قسنطينة 1",
+        "city": "Constantine",
+        "wilaya_id": "25",
+        "type": "University",
+        "domain": "Robotics, Automation, Computer Vision",
+        "alumni_count": 1,
+        "profiles": [
+          "Tarek Benabdallah (Robotics Lead)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.5817,
+          36.2417
+        ]
+      },
+      "properties": {
+        "id": "6",
+        "name": "Constantine 2 (Mehri)",
+        "name_ar": "جامعة عبد الحميد مهري - قسنطينة 2",
+        "city": "Constantine",
+        "wilaya_id": "25",
+        "type": "University",
+        "domain": "Cybersecurity, SOC Defense, Big Data",
+        "alumni_count": 1,
+        "profiles": [
+          "Karim Haddad (SOC Analyst)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5847,
+          35.6989
+        ]
+      },
+      "properties": {
+        "id": "7",
+        "name": "USTO-MB Oran",
+        "name_ar": "جامعة وهران للعلوم والتكنولوجيا محمد بوضياف",
+        "city": "Oran",
+        "wilaya_id": "31",
+        "type": "University",
+        "domain": "Embedded IoT, TinyML, Electronics",
+        "alumni_count": 1,
+        "profiles": [
+          "Meriem Benali (Edge AI Lead)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.3197,
+          34.8828
+        ]
+      },
+      "properties": {
+        "id": "9",
+        "name": "University of Tlemcen (Belkaïd)",
+        "name_ar": "جامعة أبو بكر بلقايد - تلمسان",
+        "city": "Tlemcen",
+        "wilaya_id": "13",
+        "type": "University",
+        "domain": "Telecommunications, 5G Core, Smart Grids",
+        "alumni_count": 2,
+        "profiles": [
+          "Samira Khelil (5G Specialist)",
+          "Houda Zerrouki (Solar Analyst)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.3283,
+          31.9536
+        ]
+      },
+      "properties": {
+        "id": "10",
+        "name": "University of Ouargla (UKMO)",
+        "name_ar": "جامعة قاصدي مرباح - ورقلة",
+        "city": "Ouargla",
+        "wilaya_id": "30",
+        "type": "University",
+        "domain": "Petroleum Engineering, Subsurface Reservoirs",
+        "alumni_count": 1,
+        "profiles": [
+          "Farouk Meziani (Petroleum Data Eng)"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.06,
+          31.67
+        ]
+      },
+      "properties": {
+        "id": "11",
+        "name": "Groupement Berkine & Sonatrach Base",
+        "name_ar": "مجمع بركين - حاسي مسعود",
+        "city": "Hassi Messaoud",
+        "wilaya_id": "30",
+        "type": "Energy Hub",
+        "domain": "Hydrocarbons Production, SCADA & Well Data",
+        "alumni_count": 1,
+        "profiles": [
+          "Farouk Meziani (Senior Petroleum Data Eng)"
+        ]
+      }
+    }
+  ]
+}
